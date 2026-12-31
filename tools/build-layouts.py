@@ -1,7 +1,7 @@
 """Builds data/layouts.mjs from the keyboard files of Unicode CLDR 43.
 python3 tools/build-layouts.py <folder with windows/ and osx/>
 """
-import glob, html, json, os, re, sys
+import html, json, os, re, sys
 KEYS = ['E%02d' % i for i in range(13)] + ['D%02d' % i for i in range(1, 14)] + ['C%02d' % i for i in range(1, 13)] + ['B%02d' % i for i in range(12)]
 unescape = lambda t: re.sub(r'\\u\{([0-9A-Fa-f]+)\}', lambda q: chr(int(q[1], 16)), html.unescape(t))
 SIDE = re.compile(r'(opt|ctrl|shift|alt)[LR]$')
@@ -33,8 +33,23 @@ def load(path, osx):
         out[layer] = [('\t' if keys.get(k) in dead and not (layer != 'altgr' and keys.get(k) in plain) else '') + keys.get(k, '') for k in KEYS]
         while out[layer] and not out[layer][-1]: out[layer].pop()
     return out
+def selected(root, platform):
+    """Keep the same 47 layouts and public IDs when given a full CLDR checkout."""
+    locales = 'ar fr-CA cs da fr de el he hu it nb pl pt-PT pt ru es sv de-CH tr en uk en-GB en-dvorak'.split()
+    if platform == 'windows':
+        locales.append('es-419')
+    for locale in locales:
+        filename = f'{locale}-t-k0-{platform}.xml'
+        if locale == 'en-dvorak':
+            filename = f'en-t-k0-{platform}-dvorak.xml'
+        if (platform, locale) == ('windows', 'pl'):
+            filename = 'pl-t-k0-windows-extended.xml'  # Polish (Programmers), not Polish (214)
+        layout = load(os.path.join(root, platform, filename), platform == 'osx')
+        layout['id'] = locale
+        yield layout
+
 root = sys.argv[1]
-data = {o: sorted((load(f, o == 'osx') for f in glob.glob(f'{root}/{o}/*.xml')), key=lambda x: x['name']) for o in ('windows', 'osx')}
+data = {o: sorted(selected(root, o), key=lambda x: x['name']) for o in ('windows', 'osx')}
 data['mac'] = data.pop('osx')
 with open(os.path.join(os.path.dirname(__file__), '../data/layouts.mjs'), 'w', encoding='utf8') as f:
     f.write('// Built by tools/build-layouts.py from Unicode CLDR 43. See UNICODE-LICENSE.txt.\nexport const keys=' + json.dumps(KEYS) + ';\nexport const layouts={\n')

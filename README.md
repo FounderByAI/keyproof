@@ -44,6 +44,8 @@ The layouts are 24 for Windows and 23 for macOS from [Unicode CLDR 43](https://g
 
 The simulation runs locally. The selected shortcut appears in the page URL, so reloading or sharing that URL also includes the shortcut. The recorder stops on Escape, when the window loses focus or when you focus the shortcut input.
 
+To reproduce the included layout table, run `python3 tools/build-layouts.py /path/to/cldr/keyboards` with the CLDR release-43 source tree. The script selects the same 47 layouts from the full directory. The Windows ID `pl` maps to the Programmers layout in `pl-t-k0-windows-extended.xml`.
+
 ## Local development
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [localhost](http://127.0.0.1:8000). Tests: `node --test test/*.test.mjs`. No build step.
