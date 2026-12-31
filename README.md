@@ -2,7 +2,7 @@
 
 See which keyboard layouts affect a web shortcut. For `Ctrl+/` the simulated character check with a strict Shift requirement matches 8 of 24 Windows layouts. German, French, Spanish and many others use Shift to type `/`. The provided matcher accepts all 24 simulated cases.
 
-[Open KeyProof](https://founderbyai.github.io/keyproof/) · [Русская версия](https://founderbyai.github.io/keyproof/?lang=ru)
+[Open KeyProof](https://founderbyai.github.io/keyproof/)
 
 ![Ctrl+/ pressed on a German keyboard: Shift and 7 are lit](preview.jpg)
 
@@ -50,4 +50,6 @@ To reproduce the included layout table, run `python3 tools/build-layouts.py /pat
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [localhost](http://127.0.0.1:8000). Tests: `node --test test/*.test.mjs`. No build step.
 
-[MIT](LICENSE) · FounderByAI. Layout data: [Unicode license](data/UNICODE-LICENSE.txt). Fonts: [SIL Open Font License](fonts/OFL.txt).
+[MIT](LICENSE). Layout data: [Unicode license](data/UNICODE-LICENSE.txt). Fonts: [SIL Open Font License](fonts/OFL.txt).
+
+Built by [Evgeny](https://github.com/FounderByAI) · [X](https://x.com/FounderByAI) · [Telegram](https://t.me/FounderByAI)
