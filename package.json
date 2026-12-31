@@ -1,0 +1,13 @@
+{
+  "name": "keyproof",
+  "version": "1.0.0",
+  "description": "See on which keyboard layouts a web shortcut breaks",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:FounderByAI/keyproof",
+  "bin": "./cli.mjs",
+  "exports": {".": "./keyproof.mjs", "./match": "./match.mjs"},
+  "files": ["cli.mjs", "keyproof.mjs", "match.mjs", "why.mjs", "data"],
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node --test test/*.test.mjs"}
+}

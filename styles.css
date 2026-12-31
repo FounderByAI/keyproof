@@ -1,0 +1,123 @@
+@font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Onest;src:url(fonts/onest.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;
+ --hall:#0b2f39;--hall2:#13424e;--ivory:#f8f1e2;--mist:#a9c6c6;--rule:#2a5a65;
+ --shell:light-dark(#fffaf5,#33454c);--shell2:light-dark(#efdfd3,#1c2a30);--side:light-dark(#c79c86,#0c1519);--edge:light-dark(#fff,#5b7178);
+ --ink:light-dark(#12313a,#eef3ef);--soft:light-dark(#54605f,#a9bdc1);--key:light-dark(#fff,#3f535b);--key2:light-dark(#f3e8df,#2c3d44);--keyside:light-dark(#cbb09f,#131f24);
+ --coral:#d63c1f;--coralside:#8f2410;--sun:#ffb27a;--led:#8fe9d6;--ok:#5fe0b5;--bad:#ff7a66}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--hall);color:var(--ivory);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:Unbounded,Verdana,sans-serif;font-weight:500;line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}a{color:inherit;text-underline-offset:4px}
+fieldset{border:0;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+#results :focus-visible,footer :focus-visible{outline-color:var(--sun)}
+.wide,header,main{width:min(1180px,100% - 40px);margin-inline:auto}
+#sky{position:absolute;inset:0 0 auto;height:min(1000px,100%);z-index:-1;background:url(art/desk-day.webp) 50% 0/cover;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
+@media(prefers-color-scheme:dark){#sky{background-image:url(art/desk-night.webp)}}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding:22px 0 20px;color:light-dark(#0d2a33,#fff)}
+header .row{display:flex;align-items:center;gap:13px}
+header img{width:38px;height:38px}
+h1{font-size:clamp(21px,2.6vw,32px)}
+nav{display:flex;gap:20px;align-items:center;font-weight:600;font-size:15px}
+nav button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+nav button,nav a{min-height:44px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap}
+nav a:hover,nav button:hover{text-decoration:underline}
+main{flex:1 0 auto;padding-bottom:78px}
+#gate{color:var(--ink);padding:16px 16px 20px;border-radius:38px;background:linear-gradient(var(--shell),var(--shell2));
+ box-shadow:inset 0 2px 1px var(--edge),inset 0 -2px 3px #0000001c,0 13px 0 -1px var(--side),0 15px 2px #0003,16px 40px 50px -8px #4a140c73,0 90px 120px -30px #06202a80}
+#search{display:grid;grid-template-columns:minmax(180px,290px) auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+#search label{display:flex;align-items:center;height:48px;padding:0 19px;border-radius:24px;color:#f8f1e2;background:linear-gradient(#08222a,#103945);box-shadow:inset 0 3px 7px #000b,0 1px 0 var(--edge);font:600 18px "Martian Mono",Menlo,monospace}
+#search label:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+#chord{font:inherit;color:inherit;background:none;border:0;outline:0;width:100%;height:100%;padding:0}
+#chord::placeholder{color:#93b4b7;opacity:1}
+#status{font-size:17px;line-height:1.35;padding-left:6px;overflow-wrap:anywhere}
+#status b{font-weight:700}
+button{font:600 15px/1.2 Onest,system-ui,sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#search button,#keys>button,#pager button,.code button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 19px;border:0;border-radius:22px;background:linear-gradient(var(--key),var(--key2));box-shadow:inset 0 1px 0 var(--edge),0 4px 0 var(--keyside),0 7px 9px #0003;transition:transform .09s,box-shadow .09s,filter .15s}
+#search button:hover,#keys button:hover,.code button:hover{filter:brightness(1.05)}
+#search button:active,#keys>button:active,#pager button:active,.code button:active,#listen[aria-pressed=true]{transform:translateY(3px);box-shadow:inset 0 1px 0 var(--edge),0 1px 0 var(--keyside),0 2px 3px #0003}
+#search .primary,#listen[aria-pressed=true]{color:#fff;background:linear-gradient(#e24c2d,var(--coral));box-shadow:inset 0 1px 0 #ffb49f,0 4px 0 var(--coralside),0 7px 9px #0003;padding-inline:24px}
+
+/* The keyboard is one rendered picture. A pressed key shows its own piece of a second picture, where every key is down and lit. */
+#board{--img:url(art/kb-day.webp);--ok-img:url(art/kb-day-ok.webp);--warn-img:url(art/kb-day-warn.webp);--bad-img:url(art/kb-day-bad.webp);
+ position:relative;container-type:inline-size;aspect-ratio:15.5/5.72;border-radius:22px;overflow:hidden;background:var(--img) 0 0/100% 100%;box-shadow:inset 0 0 0 2px #04161c,inset 0 8px 22px #0007,0 1px 0 var(--edge)}
+@media(prefers-color-scheme:dark){#board{--img:url(art/kb-night.webp);--ok-img:url(art/kb-night-ok.webp);--warn-img:url(art/kb-night-warn.webp);--bad-img:url(art/kb-night-bad.webp)}}
+#board button{position:absolute;border:0;padding:0;background:none;color:#14303a;border-radius:.6cqw;font:600 1.72cqw/1 "Martian Mono",Menlo,monospace}
+#board .mod{color:#d8e6e3;font-size:1.15cqw}
+@media(prefers-color-scheme:dark){#board button{color:#0a1c24}#board .mod{color:#b7ccd1}}
+#board i{position:absolute;inset:0;border-radius:inherit;background-size:var(--bs);background-position:var(--bp);opacity:0;transition:opacity .1s}
+#board [data-on] i{opacity:1}
+#k-B11::before{content:"";position:absolute;inset:0;background:var(--img) var(--bp)/var(--bs)}
+#board [data-on=ok] i{background-image:var(--ok-img)}#board [data-on=warn] i{background-image:var(--warn-img)}#board [data-on=bad] i{background-image:var(--bad-img)}
+#board [data-on]{color:#0a1c24;z-index:1}#board [data-on=bad]{color:#fff}
+#board span{position:absolute;inset:12% 15% 27% 18%;display:grid;grid-template:1fr 1fr/1fr 1fr;transition:transform .1s;text-align:left}
+#board [data-on] span{transform:translateY(5%)}
+#board b{font-weight:600;align-self:end;grid-area:2/1;white-space:nowrap}#board b.big{grid-area:1/1/3/3;align-self:start;font-size:1.12em}
+#board s{text-decoration:none;grid-area:1/1;font-size:.82em;opacity:.8}#board u{text-decoration:none;grid-area:2/2;align-self:end;justify-self:end;font-size:.76em;opacity:.75}
+#board .mod span{display:flex;align-items:center;inset:4% 8% 20% 14%}#board[data-os=mac] .mod{font-size:1.5cqw}
+#board .mod.short span{left:48%}
+#board button:hover:not([data-on]) span{transform:translateY(-3%)}
+#led{height:7px;margin:14px 26px 15px;border-radius:4px;background:linear-gradient(90deg,#0000,var(--led) 16% 84%,#0000);box-shadow:0 0 14px var(--led);transition:background .3s}
+[data-state=ok]{--led:#4fe0a4}[data-state=bad]{--led:#ff6a5b}
+#keys{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:0 4px 4px}
+#pager{display:flex;gap:10px;align-items:center}
+#pager button{width:52px;padding:0;font-size:18px}
+select{appearance:none;-webkit-appearance:none;font:600 16px/1.2 Onest,system-ui,sans-serif;color:var(--ink);background:none;border:0;min-height:44px;width:250px;text-align:center;text-align-last:center;cursor:pointer;border-radius:12px;text-overflow:ellipsis}
+option{color:#12313a;background:#fff}
+.seg{display:flex;border-radius:22px;padding:4px;background:light-dark(#dcc9bb,#101c21);box-shadow:inset 0 2px 5px #0004}
+.seg label{position:relative;cursor:pointer}
+.seg input,#mode input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:0 18px;border-radius:18px;font-weight:600;font-size:15px;line-height:36px}
+.seg input:checked+span{background:linear-gradient(var(--key),var(--key2));box-shadow:0 2px 4px #0003}
+.seg input:focus-visible+span{outline:3px solid var(--coral)}
+#heard{margin:14px 4px 0;padding:12px 18px;border-radius:16px;color:#f8f1e2;background:#0b2a33;font:500 15px/1.5 "Martian Mono",Menlo,monospace;overflow-wrap:anywhere}
+
+#results{background:var(--hall);border-top:1px solid var(--rule);padding:58px 0 30px;display:grid;gap:64px;box-shadow:0 -30px 60px #04161c40}
+h2{font-size:clamp(23px,2.7vw,34px)}
+h2+p{margin-top:12px;color:var(--mist);max-width:68ch}
+#list{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+#list button{display:grid;grid-template-columns:14px minmax(0,160px) minmax(0,1fr);gap:4px 14px;align-items:baseline;text-align:left;color:var(--ivory);background:none;border:0;border-top:1px solid var(--rule);padding:10px 8px;min-height:44px;font-weight:400}
+#list button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--bad);align-self:center}
+#list .good::before{background:var(--ok)}
+#list b{font-weight:600;font-size:16px}#list span{color:var(--mist);font-size:15px;line-height:1.4}
+#list button:hover,#list [aria-current=true]{background:var(--hall2)}
+#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+#mode label{position:relative;display:block;padding:15px 18px 17px;border-radius:20px;background:var(--hall2);cursor:pointer}
+#mode label:has(:checked){background:var(--ivory);color:#12313a}
+#mode label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
+#mode b{display:flex;justify-content:space-between;gap:10px;font:600 15px/1.4 "Martian Mono",Menlo,monospace}
+#mode small{display:block;font-size:14px;line-height:1.4;margin:3px 0 11px;color:var(--mist)}
+#mode label:has(:checked) small{color:#4a6166}
+.bar{display:block;height:9px;border-radius:5px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--bad);transition:width .35s cubic-bezier(.3,.8,.3,1)}
+.bar i.good{background:#2fc595}.bar i.mid{background:#ffb84d}
+#advice{margin-top:18px;color:var(--sun)}
+.code{position:relative;margin-top:22px;border-radius:22px;background:#071f27;box-shadow:inset 0 3px 9px #0009}
+.code button{position:absolute;top:14px;right:14px;color:var(--ink)}
+pre{margin:0;padding:22px 24px;overflow-x:auto;max-height:430px;font:400 13.5px/1.6 "Martian Mono",Menlo,monospace;color:#dfeee9}
+#top{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}
+#top button{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 62px;gap:16px;align-items:center;border:0;border-top:1px solid var(--rule);background:none;color:var(--ivory);min-height:52px;padding:0 8px;text-align:left}
+#top button:hover{background:var(--hall2)}
+#top b{font:600 15px/1.3 "Martian Mono",Menlo,monospace}#top span:last-child{text-align:right;font:500 14px "Martian Mono",Menlo,monospace;color:var(--mist)}
+footer{background:var(--hall);padding:16px 0 30px;color:var(--mist);font-size:14.5px}
+footer .wide{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
+@media(max-width:920px){#mode,#list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #search{grid-template-columns:minmax(0,1fr) auto}#status{grid-column:1/-1;padding:0 6px}
+ #keys{justify-content:center}#top{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:540px){
+ .wide,header,main{width:calc(100% - 24px)}header{padding:12px 4px}header img{width:32px;height:32px}nav{gap:14px}
+ #gate{padding:12px;border-radius:30px}#search .primary{padding-inline:18px}
+ #board{margin-inline:-4px;border-radius:12px}
+ #board button{font-size:3cqw}#board span{inset:8% 4% 22% 8%;place-items:center}#board s,#board u{display:none}#board b,#board b.big{grid-area:1/1/3/3;align-self:center;font-size:1em}
+ #board .mod,#board[data-os=mac] .mod{font-size:2.1cqw}#board[data-os=mac] .mod{font-size:2.8cqw}#board .mod span{justify-content:center;inset:4% 3% 20%}#board .mod.long b{display:none}
+ select{width:min(200px,46vw)}#led{margin-inline:14px}
+ #list button{grid-template-columns:14px minmax(0,1fr)}#list span{grid-column:2}
+ pre{padding:70px 16px 18px}
+ #top button{grid-template-columns:minmax(0,118px) minmax(0,1fr) 54px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

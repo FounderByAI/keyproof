@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter a keyboard shortcut and see on which layouts it breaks, what people press there and how to fix it."><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="KeyProof"><meta property="og:description" content="Ctrl+/ works on 8 of 24 keyboard layouts. Check your web shortcuts.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://founderbyai.github.io/keyproof/"><meta property="og:image" content="https://founderbyai.github.io/keyproof/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3b08c" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1d3f4d" media="(prefers-color-scheme:dark)">
+<title>KeyProof</title><link rel="icon" href="./icon.svg">
+<link rel="preload" href="./fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css"><script type="module" src="./app.mjs"></script></head>
+<body><div id="sky" aria-hidden="true"></div>
+<header id="brand"><h1>KeyProof</h1></header>
+<noscript>Enable JavaScript to use this tool.</noscript>
+<main><section id="gate" data-state="idle">
+ <form id="search">
+  <label><input id="chord" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Shortcut" placeholder="Ctrl+/"></label>
+  <button class="primary" id="go"></button>
+  <p id="status" role="status"></p>
+ </form>
+ <div id="board"></div>
+ <div id="led" aria-hidden="true"></div>
+ <div id="keys">
+  <div id="pager"><button id="prev" type="button">←</button><select id="layout"></select><button id="next" type="button">→</button></div>
+  <fieldset id="os" class="seg"></fieldset>
+  <button id="listen" type="button" aria-pressed="false"></button>
+ </div>
+ <p id="heard" aria-live="polite" hidden></p>
+</section></main>
+<section id="results">
+ <div class="wide"><h2 id="where"></h2><p id="how"></p><fieldset id="mode"></fieldset><p id="advice"></p><div id="list"></div></div>
+ <div class="wide"><h2 id="fixhead"></h2><p id="fixtext"></p><div class="code"><button id="copy" type="button"></button><pre><code id="code"></code></pre></div></div>
+ <div class="wide"><h2 id="common"></h2><p id="commontext"></p><div id="top"></div></div>
+</section>
+<footer><div class="wide"><span id="about"></span><a href="https://github.com/FounderByAI">FounderByAI</a></div></footer>
+</body></html>
